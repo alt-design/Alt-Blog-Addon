@@ -1,0 +1,4 @@
+<h1>{{ title }}</h1>
+<nav class="toc">{{ alt_blog:toc :content="content" }}<a href="#{{ id }}" data-level="{{ level }}" data-count="{{ count }}">{{ text }}</a>{{ if no_results }}<span>No headings</span>{{ /if }}{{ /alt_blog:toc }}</nav>
+<article>{{ content | heading_ids }}{{ if type == 'text' }}{{ text }}{{ else }}<div class="set-{{ type }}"></div>{{ /if }}{{ /content }}</article>
+<aside class="related">{{ alt_blog:related }}<a href="{{ url }}">{{ title }}</a>{{ if no_results }}<span>Nothing related</span>{{ /if }}{{ /alt_blog:related }}</aside>

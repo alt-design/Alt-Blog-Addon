@@ -1,0 +1,46 @@
+{
+    "name": "alt-design/alt-blog",
+    "description": "The logic behind the Alt blog starter kit: feed, structured data, related posts, table of contents, social images and control panel help",
+    "license": "MIT",
+    "autoload": {
+        "psr-4": {
+            "AltDesign\\AltBlog\\": "src"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "AltDesign\\AltBlog\\Tests\\": "tests"
+        }
+    },
+    "require": {
+        "php": "^8.3",
+        "statamic/cms": "^6.44"
+    },
+    "require-dev": {
+        "laravel/pint": "^1.18",
+        "orchestra/testbench": "^10.0|^11.1",
+        "pestphp/pest": "^4.4",
+        "pestphp/pest-plugin-laravel": "^4.1"
+    },
+    "extra": {
+        "statamic": {
+            "name": "Alt Blog",
+            "description": "The logic behind the Alt blog starter kit"
+        },
+        "laravel": {
+            "providers": [
+                "AltDesign\\AltBlog\\ServiceProvider"
+            ]
+        }
+    },
+    "scripts": {
+        "test": "pest",
+        "lint": "pint"
+    },
+    "config": {
+        "allow-plugins": {
+            "pixelfear/composer-dist-plugin": false,
+            "pestphp/pest-plugin": true
+        }
+    }
+}

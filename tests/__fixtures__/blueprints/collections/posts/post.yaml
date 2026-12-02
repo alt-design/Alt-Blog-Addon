@@ -1,0 +1,270 @@
+title: Post
+tabs:
+  main:
+    display: Post
+    sections:
+      -
+        fields:
+          -
+            handle: title
+            field:
+              type: text
+              display: Title
+              instructions: 'The headline. Keep it clear about what the post is about.'
+              required: true
+              validate:
+                - required
+          -
+            handle: standfirst
+            field:
+              type: textarea
+              display: Standfirst
+              character_limit: 200
+              instructions: 'One or two sentences that sum the post up. It shows under the title, in lists of posts and when the post is shared.'
+          -
+            handle: featured_image
+            field:
+              type: assets
+              display: 'Featured image'
+              container: assets
+              max_files: 1
+              mode: grid
+              instructions: 'Optional. Shown at the top of the post and when it is shared. It is cropped to 3:2, so keep the important part near the middle, or set a focal point.'
+          -
+            handle: content
+            field:
+              type: bard
+              display: 'Write your post'
+              instructions: 'Use headings to break up long posts. Turn on the table of contents in the sidebar for anything over about 1,500 words.'
+              buttons:
+                - h2
+                - h3
+                - h4
+                - bold
+                - italic
+                - anchor
+                - unorderedlist
+                - orderedlist
+                - quote
+                - table
+                - codeblock
+              link_collections:
+                - posts
+                - pages
+              word_count: true
+              reading_time: true
+              sets:
+                main:
+                  display: 'Add to your post'
+                  sets:
+                    image:
+                      display: Image
+                      instructions: 'A picture with a caption, at the width you choose.'
+                      icon: media-image-picture-gallery
+                      fields:
+                        -
+                          handle: image
+                          field:
+                            type: assets
+                            display: Image
+                            container: assets
+                            max_files: 1
+                            mode: grid
+                            validate:
+                              - required
+                        -
+                          handle: alt
+                          field:
+                            type: text
+                            display: 'Describe the image for people who cannot see it'
+                            instructions: 'Say what the image shows and why it is here, in a sentence. Leave out "image of".'
+                            unless:
+                              decorative: 'equals true'
+                        -
+                          handle: decorative
+                          field:
+                            type: toggle
+                            display: 'It is decorative and adds nothing to the post'
+                            instructions: 'Screen readers skip a decorative image, so it needs no description.'
+                            replicator_preview: false
+                        -
+                          handle: caption
+                          field:
+                            type: text
+                            display: Caption
+                            instructions: 'Optional. Shown under the image. Credit the photographer here if you need to.'
+                        -
+                          handle: size
+                          field:
+                            type: button_group
+                            display: Width
+                            default: inline
+                            replicator_preview: false
+                            options:
+                              -
+                                key: inline
+                                value: 'Text width'
+                              -
+                                key: wide
+                                value: Wide
+                              -
+                                key: full
+                                value: 'Full width'
+                    embed:
+                      display: 'Video or embed'
+                      instructions: 'A YouTube or Vimeo video. It loads when the reader clicks play.'
+                      icon: movie-video-clip
+                      fields:
+                        -
+                          handle: url
+                          field:
+                            type: video
+                            display: 'Link to the video'
+                            instructions: 'Paste the address of the video from YouTube or Vimeo.'
+                            validate:
+                              - required
+                        -
+                          handle: title
+                          field:
+                            type: text
+                            display: 'What the video is'
+                            instructions: 'A short title, read out by screen readers and shown before the video loads.'
+                            validate:
+                              - required
+                    pull_quote:
+                      display: 'Pull quote'
+                      instructions: 'A line from the post, set large to catch the eye.'
+                      icon: quote
+                      fields:
+                        -
+                          handle: quote
+                          field:
+                            type: textarea
+                            display: Quote
+                            validate:
+                              - required
+                        -
+                          handle: attribution
+                          field:
+                            type: text
+                            display: 'Who said it'
+                            instructions: 'Optional.'
+                    button:
+                      display: Button
+                      instructions: 'A link that stands out, for the one thing you want readers to do next.'
+                      icon: cursor-click
+                      fields:
+                        -
+                          handle: label
+                          field:
+                            type: text
+                            display: 'Button text'
+                            instructions: 'Say where it goes, like "Read the full report". Avoid "Click here".'
+                            validate:
+                              - required
+                        -
+                          handle: link
+                          field:
+                            type: link
+                            display: 'Where it goes'
+                            validate:
+                              - required
+                    newsletter:
+                      display: 'Newsletter sign-up'
+                      instructions: 'The sign-up form from Newsletter settings, placed in the middle of the post.'
+                      icon: mail-send-email-attachment-document
+                      fields:
+                        -
+                          handle: heading
+                          field:
+                            type: text
+                            display: Heading
+                            instructions: 'Leave empty to use the one from Newsletter settings.'
+  sidebar:
+    display: Sidebar
+    sections:
+      -
+        fields:
+          -
+            handle: slug
+            field:
+              type: slug
+              display: 'Web address'
+              instructions: 'Made from the title. Change it before publishing, not after, or old links stop working.'
+              localizable: true
+              validate: 'max:200'
+          -
+            handle: date
+            field:
+              type: date
+              display: 'Publish on'
+              instructions: 'Pick a future date to schedule the post. It goes live on that date.'
+              required: true
+              validate:
+                - required
+          -
+            handle: authors
+            field:
+              type: entries
+              display: Author
+              collections:
+                - authors
+              mode: typeahead
+              create: false
+              instructions: 'Who wrote the post. Add people under Authors first.'
+          -
+            handle: categories
+            field:
+              type: terms
+              display: Category
+              taxonomies:
+                - categories
+              max_items: 1
+              mode: select
+              create: false
+              instructions: 'Pick the one that fits best. Each post has one.'
+              validate:
+                - required
+          -
+            handle: tags
+            field:
+              type: terms
+              display: Tags
+              taxonomies:
+                - tags
+              mode: typeahead
+              create: true
+              instructions: 'Type to add. Pick a suggestion where one fits, so readers find related posts.'
+          -
+            handle: featured
+            field:
+              type: toggle
+              display: 'Feature this post'
+              instructions: 'Puts it at the top of the home page and the blog.'
+          -
+            handle: show_toc
+            field:
+              type: toggle
+              display: 'Show a table of contents'
+              instructions: 'Lists the headings beside the post. Worth it for long posts.'
+          -
+            handle: related
+            field:
+              type: entries
+              display: 'Related posts'
+              collections:
+                - posts
+              max_items: 3
+              mode: typeahead
+              create: false
+              instructions: 'Optional. Leave empty and the site picks posts with the same category and tags.'
+          -
+            handle: author
+            field:
+              type: users
+              display: 'Account that owns this post'
+              instructions: 'The control panel account that can edit this post. It is not shown on the site: the byline comes from Author.'
+              max_items: 1
+              default: current
+              visibility: hidden
+              listable: false

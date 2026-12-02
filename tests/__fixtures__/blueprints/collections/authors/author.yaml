@@ -1,0 +1,105 @@
+title: Author
+tabs:
+  main:
+    display: Author
+    sections:
+      -
+        fields:
+          -
+            handle: title
+            field:
+              type: text
+              display: Name
+              instructions: 'As it should appear in the byline.'
+              required: true
+              validate:
+                - required
+          -
+            handle: role
+            field:
+              type: text
+              display: 'A short line about them'
+              instructions: 'Shown under their name, like "Head of housing services" or "Guest writer".'
+              character_limit: 80
+          -
+            handle: photo
+            field:
+              type: assets
+              display: Photo
+              container: assets
+              max_files: 1
+              mode: grid
+              instructions: 'Optional. A square head and shoulders photo works best.'
+          -
+            handle: bio
+            field:
+              type: bard
+              display: About them
+              instructions: 'A short paragraph or two for their author page.'
+              buttons:
+                - bold
+                - italic
+                - anchor
+              remove_empty_nodes: trim
+          -
+            handle: links
+            field:
+              type: group
+              display: Links
+              instructions: 'All optional. Paste full web addresses.'
+              fields:
+                -
+                  handle: website
+                  field:
+                    type: text
+                    input_type: url
+                    display: Website
+                    width: 50
+                -
+                  handle: linkedin
+                  field:
+                    type: text
+                    input_type: url
+                    display: LinkedIn
+                    width: 50
+                -
+                  handle: bluesky
+                  field:
+                    type: text
+                    input_type: url
+                    display: Bluesky
+                    width: 50
+                -
+                  handle: mastodon
+                  field:
+                    type: text
+                    input_type: url
+                    display: Mastodon
+                    width: 50
+                -
+                  handle: x
+                  field:
+                    type: text
+                    input_type: url
+                    display: X
+                    width: 50
+  sidebar:
+    display: Sidebar
+    sections:
+      -
+        fields:
+          -
+            handle: slug
+            field:
+              type: slug
+              display: 'Web address'
+              localizable: true
+              validate: 'max:200'
+          -
+            handle: user
+            field:
+              type: users
+              display: 'Their control panel account'
+              instructions: 'Optional. Link it and their posts are filled in with this author. Guest authors do not need an account.'
+              max_items: 1
+              listable: false

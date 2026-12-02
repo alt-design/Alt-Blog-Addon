@@ -1,0 +1,42 @@
+title: Category
+tabs:
+  main:
+    display: Category
+    sections:
+      -
+        fields:
+          -
+            handle: title
+            field:
+              type: text
+              display: Name
+              required: true
+              validate:
+                - required
+          -
+            handle: description
+            field:
+              type: textarea
+              display: Description
+              character_limit: 200
+              instructions: 'A sentence or two shown at the top of the category page and in search results.'
+          -
+            handle: image
+            field:
+              type: assets
+              display: Image
+              container: assets
+              max_files: 1
+              mode: grid
+              instructions: 'Optional. Used when the category page is shared.'
+  sidebar:
+    display: Sidebar
+    sections:
+      -
+        fields:
+          -
+            handle: slug
+            field:
+              type: slug
+              display: 'Web address'
+              validate: 'max:200'
