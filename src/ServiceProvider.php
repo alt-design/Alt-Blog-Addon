@@ -2,14 +2,22 @@
 
 namespace AltDesign\AltBlog;
 
+use AltDesign\AltBlog\Authors\DefaultAuthor;
 use AltDesign\AltBlog\Modifiers\HeadingIds;
 use AltDesign\AltBlog\Seo\SeoSections;
 use AltDesign\AltBlog\Tags\AltBlog;
+use AltDesign\AltBlog\Widgets\BlogPosts;
+use AltDesign\AltBlog\Widgets\BlogWelcome;
+use Statamic\CP\Navigation\Nav as Navigation;
 use Statamic\Facades\Cascade;
+use Statamic\Facades\CP\Nav;
+use Statamic\Http\Controllers\CP\Collections\EntriesController;
 use Statamic\Providers\AddonServiceProvider;
 
 class ServiceProvider extends AddonServiceProvider
 {
+    public const GUIDE_NAV_ID = 'tools::editors_guide';
+
     protected $tags = [
         AltBlog::class,
     ];
@@ -18,12 +26,32 @@ class ServiceProvider extends AddonServiceProvider
         HeadingIds::class,
     ];
 
+    protected $widgets = [
+        BlogPosts::class,
+        BlogWelcome::class,
+    ];
+
     protected $routes = [
         'web' => __DIR__ . '/../routes/web.php',
+        'cp' => __DIR__ . '/../routes/cp.php',
     ];
 
     public function bootAddon()
     {
         Cascade::hydrated(fn ($cascade) => app(SeoSections::class)($cascade));
+
+        EntriesController::hook('creating-entry', function ($payload, $next) {
+            return app(DefaultAuthor::class)($payload, $next);
+        });
+
+        Nav::extend(fn (Navigation $nav) => $this->addToNav($nav));
+    }
+
+    public function addToNav(Navigation $nav): void
+    {
+        $nav->tools(__('Editor\'s guide'))
+            ->id(self::GUIDE_NAV_ID)
+            ->route('alt-blog.guide')
+            ->icon('content-book-open');
     }
 }
