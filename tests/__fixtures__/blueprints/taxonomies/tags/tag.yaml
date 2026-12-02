@@ -1,0 +1,27 @@
+title: Tag
+tabs:
+  main:
+    display: Tag
+    sections:
+      -
+        fields:
+          -
+            handle: title
+            field:
+              type: text
+              display: Name
+              instructions: 'Tags are usually added while writing a post. Rename one here and every post using it follows.'
+              required: true
+              validate:
+                - required
+  sidebar:
+    display: Sidebar
+    sections:
+      -
+        fields:
+          -
+            handle: slug
+            field:
+              type: slug
+              display: 'Web address'
+              validate: 'max:200'

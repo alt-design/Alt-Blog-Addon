@@ -7,3 +7,5 @@ vite.hot
 .phpunit.result.cache
 .phpunit.cache
 .idea
+/tests/__fixtures__/dev-null/*
+!/tests/__fixtures__/dev-null/.gitkeep

@@ -1,0 +1,40 @@
+title: Brand
+tabs:
+  main:
+    display: Brand
+    sections:
+      -
+        fields:
+          -
+            handle: logo
+            field:
+              type: assets
+              display: Logo
+              container: assets
+              max_files: 1
+              instructions: 'An SVG or PNG. If you leave it empty, the site name is shown as text instead.'
+              width: 50
+          -
+            handle: logo_dark
+            field:
+              type: assets
+              display: 'Logo for dark mode'
+              container: assets
+              max_files: 1
+              instructions: 'Optional. A light version that reads on a dark background. Leave empty to use the logo above.'
+              width: 50
+          -
+            handle: site_description
+            field:
+              type: textarea
+              display: 'What the site is about'
+              character_limit: 160
+              instructions: 'A sentence for search results and sharing when a page has no description of its own.'
+          -
+            handle: social_image
+            field:
+              type: assets
+              display: 'Default image when shared'
+              container: assets
+              max_files: 1
+              instructions: 'Used when a page or post is shared and has no image of its own. 1200 by 630 pixels works best.'

@@ -1,0 +1,43 @@
+title: 'Blog settings'
+tabs:
+  main:
+    display: 'Blog settings'
+    sections:
+      -
+        fields:
+          -
+            handle: posts_per_page
+            field:
+              type: integer
+              display: 'Posts per page'
+              instructions: 'How many posts the blog and archive pages show before "Older posts".'
+              default: 12
+              min: 3
+              max: 48
+              width: 50
+          -
+            handle: related_count
+            field:
+              type: integer
+              display: 'Related posts to show'
+              instructions: 'Shown at the end of each post.'
+              default: 3
+              min: 0
+              max: 6
+              width: 50
+          -
+            handle: show_reading_time
+            field:
+              type: toggle
+              display: 'Show the reading time'
+              instructions: 'Like "5 minute read", beside each post.'
+              default: true
+          -
+            handle: tag_index_threshold
+            field:
+              type: integer
+              display: 'Posts a tag needs before search engines list its page'
+              instructions: 'A tag page with fewer posts than this is kept out of search results, so thin pages do not count against the site. 3 suits most blogs.'
+              default: 3
+              min: 1
+              max: 20
