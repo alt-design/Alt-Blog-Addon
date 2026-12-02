@@ -2,16 +2,14 @@
 @section('title', $title)
 
 @section('content')
-    <div class="mx-auto flex max-w-3xl flex-col gap-6">
-        <header class="flex flex-wrap items-center justify-between gap-4">
-            <div>
-                <ui-heading size="2xl" text="{{ $title }}"></ui-heading>
-                <ui-description class="mt-1" text="{{ __('How to write, publish and look after the blog.') }}"></ui-description>
-            </div>
-            @if ($createUrl)
-                <ui-button href="{{ $createUrl }}" text="{{ __('Write a post') }}" icon="plus" variant="primary"></ui-button>
-            @endif
-        </header>
+    <ui-header title="{{ $title }}" icon="content-book-open">
+        @if ($createUrl)
+            <ui-button href="{{ $createUrl }}" text="{{ __('Write a post') }}" icon="plus" variant="primary"></ui-button>
+        @endif
+    </ui-header>
+
+    <div class="flex max-w-3xl flex-col gap-6">
+        <ui-description text="{{ __('How to write, publish and look after the blog.') }}"></ui-description>
 
         <nav aria-label="{{ __('On this page') }}">
             <ui-card>
