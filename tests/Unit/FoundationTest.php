@@ -40,3 +40,10 @@ it('only accepts web addresses as sameAs links', function () {
 
     expect($person['sameAs'])->toBe(['https://ok.example']);
 });
+
+it('still writes the script when a value holds a broken character', function () {
+    $script = (new Graph)->add(['@type' => 'Thing', 'name' => "Bad byte \xB1 here"])->toScript();
+
+    expect($script)->toStartWith('<script type="application/ld+json">')
+        ->toContain('Bad byte');
+});

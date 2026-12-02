@@ -5,9 +5,11 @@ namespace AltDesign\AltBlog\Seo;
 use AltDesign\AltBlog\Foundation\Images\SocialImage;
 use AltDesign\AltBlog\Support\BlogConfig;
 use AltDesign\AltBlog\Support\Posts;
+use Illuminate\Support\Facades\Log;
 use Statamic\Contracts\Entries\Entry as EntryContract;
 use Statamic\Contracts\Taxonomies\Term as TermContract;
 use Statamic\View\Cascade;
+use Throwable;
 
 /**
  * Fills alt-seo's template sections before a page renders: the cropped featured image for
@@ -26,12 +28,16 @@ class SeoSections
     {
         $content = $cascade->content();
 
-        if (Posts::isPost($content)) {
-            $this->socialImage($cascade, $content);
-        }
+        try {
+            if (Posts::isPost($content)) {
+                $this->socialImage($cascade, $content);
+            }
 
-        if ($content instanceof TermContract && $this->isTag($content)) {
-            $this->thinTag($cascade, $content);
+            if ($content instanceof TermContract && $this->isTag($content)) {
+                $this->thinTag($cascade, $content);
+            }
+        } catch (Throwable $exception) {
+            Log::warning("Alt Blog could not set the search and sharing tags: {$exception->getMessage()}");
         }
     }
 
@@ -60,6 +66,7 @@ class SeoSections
 
         $published = $term->queryEntries()
             ->where('collection', BlogConfig::postsCollection())
+            ->where('site', $term->locale())
             ->whereStatus('published')
             ->count();
 

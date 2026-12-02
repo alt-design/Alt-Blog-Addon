@@ -154,7 +154,7 @@ class SchemaFactory
     protected function pageTrail(EntryContract $page): array
     {
         $ancestors = [];
-        $parent = method_exists($page, 'parent') ? $page->parent() : null;
+        $parent = $page->parent();
 
         while ($parent && ! $this->isHome($parent) && count($ancestors) < 20) {
             array_unshift($ancestors, $this->crumb($parent->value('title'), $parent->absoluteUrl()));

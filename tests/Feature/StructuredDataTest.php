@@ -1,6 +1,7 @@
 <?php
 
 use Statamic\Facades\Entry;
+use Statamic\Facades\Term;
 
 beforeEach(function () {
     $this->travelTo('2026-12-01 12:00');
@@ -117,4 +118,12 @@ it('can be turned off by a template', function () {
     } finally {
         unlink(__DIR__ . '/../__fixtures__/views/no-schema.antlers.html');
     }
+});
+
+it('does not change the shared category when working out its blog address', function () {
+    $this->makePost('post', ['categories' => ['housing']]);
+
+    $this->get('/blog/post')->assertOk();
+
+    expect(Term::find('categories::housing')->collection())->toBeNull();
 });

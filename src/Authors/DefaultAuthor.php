@@ -22,7 +22,7 @@ class DefaultAuthor
         $entry = $payload->entry;
         $values = $payload->values ?? [];
 
-        if ($this->shouldFill($entry, $values) && ($author = $this->authorFor(User::current()?->id(), $entry->locale()))) {
+        if ($this->shouldFill($entry, $values) && ($author = $this->authorFor((string) User::current()?->id(), $entry->locale()))) {
             $payload->values = [...$values, BlogConfig::AUTHORS => [$author->id()]];
         }
 
@@ -45,7 +45,7 @@ class DefaultAuthor
             ->orderBy('title')
             ->get()
             ->first(fn (EntryContract $author) => $author->published()
-                && in_array($userId, Arr::wrap($author->get(BlogConfig::AUTHOR_USER)), true));
+                && in_array($userId, array_map('strval', Arr::wrap($author->get(BlogConfig::AUTHOR_USER))), true));
     }
 
     protected function shouldFill(mixed $entry, array $values): bool

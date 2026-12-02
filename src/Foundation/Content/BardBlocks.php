@@ -71,11 +71,17 @@ class BardBlocks
         $unwrapped = self::unwrap($value);
 
         if (is_string($unwrapped)) {
-            return $anchors->addIds($unwrapped);
+            return $anchors->reserveExistingIds($unwrapped)->addIds($unwrapped);
         }
 
         if (! is_array($unwrapped)) {
             return $value;
+        }
+
+        foreach (self::blocks($unwrapped) as $block) {
+            if (self::isText($block)) {
+                $anchors->reserveExistingIds(self::text($block));
+            }
         }
 
         return array_map(function (mixed $original) use ($anchors) {

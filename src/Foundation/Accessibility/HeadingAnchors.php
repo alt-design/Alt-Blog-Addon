@@ -20,6 +20,22 @@ class HeadingAnchors
     /** @var list<array{id: string, text: string, level: int}> */
     protected array $headings = [];
 
+    /**
+     * Holds back the ids editors set by hand, so a generated id never repeats one further on.
+     */
+    public function reserveExistingIds(string $html): static
+    {
+        preg_match_all(self::PATTERN, $html, $matches);
+
+        foreach ($matches[2] as $attributes) {
+            if (($id = $this->existingId($attributes)) !== null) {
+                $this->used[$id] = true;
+            }
+        }
+
+        return $this;
+    }
+
     public function addIds(string $html): string
     {
         return preg_replace_callback(self::PATTERN, function (array $match): string {

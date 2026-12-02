@@ -91,13 +91,15 @@ class AltBlog extends Tags
 
     protected function currentPost(): ?EntryContract
     {
-        $id = $this->params->get('entry') ?? $this->context->get('id');
+        $entry = $this->params->get('entry') ?? $this->context->get('id');
 
-        if ($id instanceof Value) {
-            $id = $id->value();
+        if ($entry instanceof Value) {
+            $entry = $entry->value();
         }
 
-        $entry = is_string($id) ? Entry::find($id) : null;
+        if (is_string($entry)) {
+            $entry = Entry::find($entry);
+        }
 
         return Posts::isPost($entry) ? $entry : null;
     }

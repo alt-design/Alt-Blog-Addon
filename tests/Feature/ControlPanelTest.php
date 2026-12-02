@@ -117,3 +117,15 @@ it('adds the guide to the Tools section with the id the kit\'s nav preferences m
         ->and($item->display())->toBe('Editor\'s guide')
         ->and($item->url())->toEndWith('/cp/blog/guide');
 });
+
+it('lists the most recently edited drafts first', function () {
+    $this->actingAsUser();
+    $this->makePost('edited-long-ago', ['updated_at' => now()->subDays(10)->timestamp], published: false);
+    $this->makePost('edited-today', ['updated_at' => now()->timestamp], published: false);
+    $this->makePost('edited-last-week', ['updated_at' => now()->subWeek()->timestamp], published: false);
+
+    $html = widgetHtml('blog_posts', ['status' => 'draft']);
+
+    expect(strpos($html, 'Edited today'))->toBeLessThan(strpos($html, 'Edited last week'))
+        ->and(strpos($html, 'Edited last week'))->toBeLessThan(strpos($html, 'Edited long ago'));
+});

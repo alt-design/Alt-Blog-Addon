@@ -11,6 +11,7 @@ use Statamic\Facades\Asset as AssetFacade;
 use Statamic\Facades\Collection as CollectionFacade;
 use Statamic\Facades\Entry;
 use Statamic\Facades\Term;
+use Statamic\Taxonomies\LocalizedTerm;
 
 /**
  * Reads the blog's own fields from posts and authors, from their stored values rather than
@@ -112,7 +113,8 @@ class Posts
             ->map(fn (string $slug) => Term::find(str_contains($slug, '::') ? $slug : "{$taxonomy}::{$slug}"))
             ->filter()
             ->map(function ($term) use ($post, $collection) {
-                $term = $term->in($post->locale()) ?? $term;
+                $base = $term instanceof LocalizedTerm ? $term->term() : $term;
+                $term = (clone $base)->in($post->locale());
 
                 return $collection ? $term->collection($collection) : $term;
             })

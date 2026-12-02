@@ -68,6 +68,10 @@ class FeedBuilder
     {
         $url = $post->absoluteUrl();
 
+        if (! $url) {
+            return;
+        }
+
         $xml->startElement('item');
         $xml->writeElement('title', $this->clean((string) $post->value('title')));
         $xml->writeElement('link', $url);
@@ -105,7 +109,7 @@ class FeedBuilder
     protected function content(EntryContract $post, string $siteUrl): string
     {
         $html = collect(BardBlocks::blocks($post->augmentedValue(BlogConfig::CONTENT)))
-            ->map(fn (array $block) => match ($block['type'] ?? null) {
+            ->map(fn (array $block) => match (BardBlocks::unwrap($block['type'] ?? null)) {
                 'text' => BardBlocks::text($block),
                 'image' => $this->image($block),
                 default => '',

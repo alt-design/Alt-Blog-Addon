@@ -73,3 +73,14 @@ it('gives the same ids however often a field is rendered', function () {
 it('lists no headings for empty or missing content', function (mixed $value) {
     expect(BardBlocks::headings($value))->toBe([]);
 })->with(['null' => [null], 'empty string' => [''], 'empty list' => [[]], 'a number' => [42]]);
+
+it('never generates an id that an editor set by hand further down the field', function () {
+    $blocks = [
+        ['type' => 'text', 'text' => '<h2>Overview</h2>'],
+        ['type' => 'text', 'text' => '<h3 id="overview">Summary</h3>'],
+    ];
+
+    expect(array_column(BardBlocks::headings($blocks), 'id'))->toBe(['overview-2', 'overview'])
+        ->and(BardBlocks::withHeadingIds('<h2>Overview</h2><h3 id="overview">Summary</h3>'))
+        ->toBe('<h2 id="overview-2">Overview</h2><h3 id="overview">Summary</h3>');
+});

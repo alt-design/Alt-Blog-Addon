@@ -153,6 +153,10 @@ Statamic 6 clears the static cache when a scheduled post goes live, so this addo
 
 The feed tells Statamic's static cache not to store it, because the half measure would replay it as HTML. With the full measure, also add `/feed` to the `exclude` list in `config/statamic/static_caching.php`, since the web server serves cached files before Statamic sees the request.
 
+## Multi-site
+
+Version 1 is built for a blog on one site. Posts, related posts, structured data and tag page counts all keep to the current site, but there is one feed, for the site its address belongs to, rather than one per site.
+
 ## Configuration
 
 `config/alt-blog.php`:
