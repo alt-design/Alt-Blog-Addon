@@ -33,6 +33,10 @@ class BlogConfig
 
     public const AUTHOR_LINKS = 'links';
 
+    public const AUTHOR_BIO = 'bio';
+
+    public const TERM_DESCRIPTION = 'description';
+
     public static function postsCollection(): string
     {
         return config('alt-blog.collections.posts', 'posts');

@@ -1,7 +1,10 @@
 <!doctype html>
 <html>
 <head>
+<meta name="description" content="{{ yield:alt_seo_description }}Site default{{ /yield:alt_seo_description }}">
 <meta name="robots" content="{{ yield:alt_seo_robots }}index, follow{{ /yield:alt_seo_robots }}">
+<meta property="og:description" content="{{ yield:alt_seo_og_description }}Site default{{ /yield:alt_seo_og_description }}">
+<meta name="twitter:description" content="{{ yield:alt_seo_twitter_description }}Site default{{ /yield:alt_seo_twitter_description }}">
 <meta property="og:image" content="{{ yield:alt_seo_og_image }}https://example.com/default.jpg{{ /yield:alt_seo_og_image }}">
 <meta name="twitter:image" content="{{ yield:alt_seo_twitter_image }}https://example.com/default.jpg{{ /yield:alt_seo_twitter_image }}">
 {{ alt_blog:feed }}

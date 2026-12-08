@@ -98,9 +98,9 @@ trait BuildsBlog
         return $entry;
     }
 
-    protected function makeTerm(string $taxonomy, string $slug, ?string $title = null): TermContract
+    protected function makeTerm(string $taxonomy, string $slug, ?string $title = null, array $data = []): TermContract
     {
-        $term = Term::make($slug)->taxonomy($taxonomy)->dataForLocale('default', ['title' => $title ?? ucfirst($slug)]);
+        $term = Term::make($slug)->taxonomy($taxonomy)->dataForLocale('default', ['title' => $title ?? ucfirst($slug), ...$data]);
 
         $term->save();
 
