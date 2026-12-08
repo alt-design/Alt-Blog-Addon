@@ -15,7 +15,7 @@ use Throwable;
 
 /**
  * Fills alt-seo's template sections before a page renders: a description from the standfirst,
- * category description or author bio, the cropped featured image for link previews on posts,
+ * category description, author bio or Brand, the cropped featured image for link previews on posts,
  * and noindex on tag pages with too few posts to be worth listing. Each one gives way to the
  * editor's own value on the Search and sharing tab. A template that writes the same section
  * itself still wins, because it renders later.
@@ -53,39 +53,56 @@ class SeoSections
         }
     }
 
+    /**
+     * The search description falls back to the page's summary, then to Brand's "What the site
+     * is about". The sharing one does too, unless the editor wrote a search description for a
+     * page with no summary, which alt-seo then handles as before.
+     */
     protected function description(Cascade $cascade, mixed $content): void
     {
-        if (! $summary = $this->summary($content)) {
-            return;
+        $summary = $this->summary($content);
+        $ownSearchDescription = $this->ownValue($content, 'alt_seo_meta_description');
+        $fallback = $summary ?? $this->attributeText(BlogConfig::brand(BlogConfig::SITE_DESCRIPTION));
+
+        if ($fallback && ! $ownSearchDescription) {
+            $cascade->sections()->put(self::DESCRIPTION_SECTION, $fallback);
         }
 
-        if (! $content->get('alt_seo_meta_description')) {
-            $cascade->sections()->put(self::DESCRIPTION_SECTION, $summary);
-        }
+        $sharing = $summary ?? ($ownSearchDescription ? null : $fallback);
 
-        if (! $content->get('alt_seo_social_description')) {
+        if ($sharing && ! $this->ownValue($content, 'alt_seo_social_description')) {
             foreach (self::SOCIAL_DESCRIPTION_SECTIONS as $section) {
-                $cascade->sections()->put($section, $summary);
+                $cascade->sections()->put($section, $sharing);
             }
         }
     }
 
-    /**
-     * The page's own summary as plain text, escaped for an attribute, since alt-seo prints a
-     * section as it is.
-     */
     protected function summary(mixed $content): ?string
     {
-        $text = match (true) {
+        return $this->attributeText(match (true) {
             Posts::isPost($content) => $content->get(BlogConfig::STANDFIRST),
             Posts::isAuthor($content) => Modify::value($content->get(BlogConfig::AUTHOR_BIO))->bardText()->fetch(),
             $content instanceof TermContract && $this->isBlogTerm($content) => $content->get(BlogConfig::TERM_DESCRIPTION),
             default => null,
-        };
+        });
+    }
 
-        $text = is_string($text) ? Str::squish(strip_tags($text)) : '';
+    protected function ownValue(mixed $content, string $field): mixed
+    {
+        return $content instanceof EntryContract || $content instanceof TermContract
+            ? $content->get($field)
+            : null;
+    }
 
-        return $text === '' ? null : e(Str::limit($text, self::DESCRIPTION_LENGTH, '…', preserveWords: true));
+    /**
+     * Plain text cut to length and escaped for an attribute, since alt-seo prints a section as
+     * it is. Existing entities are kept, as the `sanitize` modifier keeps them.
+     */
+    protected function attributeText(mixed $text): ?string
+    {
+        $text = is_string($text) ? Str::squish($text) : '';
+
+        return $text === '' ? null : e(Str::limit($text, self::DESCRIPTION_LENGTH, '…', preserveWords: true), false);
     }
 
     protected function socialImage(Cascade $cascade, EntryContract $post): void

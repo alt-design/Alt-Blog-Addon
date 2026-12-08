@@ -37,6 +37,8 @@ class BlogConfig
 
     public const TERM_DESCRIPTION = 'description';
 
+    public const SITE_DESCRIPTION = 'site_description';
+
     public static function postsCollection(): string
     {
         return config('alt-blog.collections.posts', 'posts');

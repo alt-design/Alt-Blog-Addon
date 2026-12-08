@@ -6,7 +6,7 @@ All notable changes to `alt-design/alt-blog` are listed here. This project follo
 
 ### Added
 
-- Description for search results and link previews: a post's standfirst, a category or tag's description, or an author's bio, passed to Alt SEO when the editor has not written one in Search and sharing.
+- Description for search results and link previews: a post's standfirst, a category or tag's description, or an author's bio, and otherwise "What the site is about" from Brand, passed to Alt SEO when the editor has not written one in Search and sharing.
 
 ## 1.0.0 - 2026-12-02
 

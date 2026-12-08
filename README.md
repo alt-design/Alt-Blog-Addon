@@ -104,7 +104,7 @@ Posts the editor picked under Related posts come first, in their order. The rest
 
 Nothing to add. A post's standfirst, a category or tag's description, or an author's bio becomes the description in search results and link previews, as plain text cut to 160 characters at a word. On a post, the featured image is cropped to 1200 by 630 pixels around its focal point and used for `og:image` and `twitter:image`. On a tag page with fewer published posts than "Posts a tag needs before search engines list its page" in Blog settings, the robots meta becomes `noindex, follow`. A threshold of 0 never hides a tag page.
 
-All of these are set through Alt SEO's template sections (`alt_seo_description`, `alt_seo_og_description`, `alt_seo_twitter_description`, `alt_seo_og_image`, `alt_seo_twitter_image` and `alt_seo_robots`) before the page renders. Anything the editor wrote in Search and sharing is kept, and a template that writes one of those sections itself still wins. Other pages use their own Search and sharing description, or Alt SEO's site-wide default.
+All of these are set through Alt SEO's template sections (`alt_seo_description`, `alt_seo_og_description`, `alt_seo_twitter_description`, `alt_seo_og_image`, `alt_seo_twitter_image` and `alt_seo_robots`) before the page renders. Anything the editor wrote in Search and sharing is kept, and a template that writes one of those sections itself still wins. A page with no summary of its own, such as an ordinary page, the search page or a tag without a description, uses "What the site is about" from Brand. Alt SEO's own site-wide descriptions only show when Brand's is empty too.
 
 Alt Sitemap still lists thin tag pages. Exclude them there if you need to.
 

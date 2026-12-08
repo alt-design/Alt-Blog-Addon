@@ -1,5 +1,7 @@
 <?php
 
+use Statamic\Facades\Entry;
+
 function descriptionTags(string $html): array
 {
     preg_match('/name="description" content="([^"]*)"/', $html, $search);
@@ -20,6 +22,42 @@ it('describes a post with its standfirst, escaped once', function () {
 
     expect(descriptionTags($this->get('/blog/rent')->assertOk()->getContent()))
         ->toBe([$expected, $expected, $expected]);
+});
+
+it('keeps plain text whole and entities the editor typed as they are', function () {
+    $this->makePost('rent', ['standfirst' => 'Rents < £100 &amp; <b>bills</b>.']);
+
+    expect(descriptionTags($this->get('/blog/rent')->getContent())[0])
+        ->toBe('Rents &lt; £100 &amp; &lt;b&gt;bills&lt;/b&gt;.');
+});
+
+it('falls back to what the site is about in Brand', function (string $url) {
+    $this->setBrand(['site_description' => 'Homes, energy & neighbourhoods.']);
+    $this->makeTerm('tags', 'repairs');
+
+    $expected = 'Homes, energy &amp; neighbourhoods.';
+
+    expect(descriptionTags($this->get($url)->assertOk()->getContent()))
+        ->toBe([$expected, $expected, $expected]);
+})->with([
+    'page' => ['/about'],
+    'tag without a description' => ['/blog/tags/repairs'],
+]);
+
+it('prefers the page\'s own summary to Brand', function () {
+    $this->setBrand(['site_description' => 'What the site is about.']);
+    $this->makePost('rent', ['standfirst' => 'The standfirst.']);
+
+    expect(descriptionTags($this->get('/blog/rent')->getContent()))
+        ->toBe(['The standfirst.', 'The standfirst.', 'The standfirst.']);
+});
+
+it('leaves sharing to alt-seo on a page with its own search description and no summary', function () {
+    $this->setBrand(['site_description' => 'What the site is about.']);
+    Entry::find('about')->set('alt_seo_meta_description', 'Written for search.')->save();
+
+    expect(descriptionTags($this->get('/about')->getContent()))
+        ->toBe(['Site default', 'Site default', 'Site default']);
 });
 
 it('keeps the descriptions an editor wrote on the Search and sharing tab', function (array $data, array $expected) {
