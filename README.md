@@ -1,6 +1,6 @@
 # Alt Blog
 
-The logic behind the Alt blog starter kit for Statamic 6. It gives a blog an RSS feed, structured data, related posts, a table of contents, link preview images, sensible indexing for tag pages, a default author for new posts, dashboard widgets and an editor's guide in the control panel.
+The logic behind the Alt blog starter kit for Statamic 6. It gives a blog an RSS feed, structured data, related posts, a table of contents, descriptions and images for search results and link previews, sensible indexing for tag pages, a default author for new posts, dashboard widgets and an editor's guide in the control panel.
 
 The kit's templates are copied into a site once. This addon is what keeps getting fixed afterwards: it updates with `composer update`, like our other addons.
 
@@ -8,7 +8,7 @@ The kit's templates are copied into a site once. This addon is what keeps gettin
 
 - Statamic 6.44 or later
 - PHP 8.3 or later
-- [Alt SEO](https://github.com/alt-design/Alt-SEO-Addon), for the link preview image and tag page indexing
+- [Alt SEO](https://github.com/alt-design/Alt-SEO-Addon), for descriptions, the link preview image and tag page indexing
 
 ## Installation
 
@@ -100,11 +100,11 @@ Run the modifier on the whole field, not on each block, so a heading repeated in
 
 Posts the editor picked under Related posts come first, in their order. The rest are filled in automatically: posts in the same category, then posts sharing the most tags, newest first. Drafts, scheduled posts and the post itself are never included. The number shown is Related posts to show in Blog settings; `limit="2"` overrides it, and `as="posts"` gives you the list as one variable.
 
-### Link preview image and tag page indexing
+### Descriptions, link preview image and tag page indexing
 
-Nothing to add. On a post, the featured image is cropped to 1200 by 630 pixels around its focal point and used for `og:image` and `twitter:image`. On a tag page with fewer published posts than "Posts a tag needs before search engines list its page" in Blog settings, the robots meta becomes `noindex, follow`. A threshold of 0 never hides a tag page.
+Nothing to add. A post's standfirst, a category or tag's description, or an author's bio becomes the description in search results and link previews, as plain text cut to 160 characters at a word. On a post, the featured image is cropped to 1200 by 630 pixels around its focal point and used for `og:image` and `twitter:image`. On a tag page with fewer published posts than "Posts a tag needs before search engines list its page" in Blog settings, the robots meta becomes `noindex, follow`. A threshold of 0 never hides a tag page.
 
-Both are set through Alt SEO's template sections (`alt_seo_og_image`, `alt_seo_twitter_image` and `alt_seo_robots`) before the page renders. A post with its own social image in Search and sharing keeps it, and a template that writes one of those sections itself still wins.
+All of these are set through Alt SEO's template sections (`alt_seo_description`, `alt_seo_og_description`, `alt_seo_twitter_description`, `alt_seo_og_image`, `alt_seo_twitter_image` and `alt_seo_robots`) before the page renders. Anything the editor wrote in Search and sharing is kept, and a template that writes one of those sections itself still wins. Other pages use their own Search and sharing description, or Alt SEO's site-wide default.
 
 Alt Sitemap still lists thin tag pages. Exclude them there if you need to.
 
