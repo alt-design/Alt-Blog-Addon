@@ -6,6 +6,7 @@ use AltDesign\AltBlog\ServiceProvider;
 use AltDesign\AltBlog\Tests\Concerns\BuildsBlog;
 use Statamic\Testing\AddonTestCase;
 use Statamic\Testing\Concerns\PreventsSavingStacheItemsToDisk;
+use Statamic\View\Cascade;
 
 abstract class TestCase extends AddonTestCase
 {
@@ -20,7 +21,17 @@ abstract class TestCase extends AddonTestCase
     {
         parent::setUp();
 
+        $this->giveTheCascadeEachTestRequest();
         $this->buildBlog();
+    }
+
+    /**
+     * Statamic builds the cascade while booting, so in tests it would keep the boot request
+     * and templates would see an empty query string. On a real server the boot request is the visitor's.
+     */
+    private function giveTheCascadeEachTestRequest(): void
+    {
+        $this->app->rebinding('request', fn ($app, $request) => $app[Cascade::class]->withRequest($request));
     }
 
     protected function preventSavingStacheItemsToDisk(): void

@@ -2,6 +2,12 @@
 
 All notable changes to `alt-design/alt-blog` are listed here. This project follows [semantic versioning](https://semver.org): a major version for anything that breaks templates using the addon.
 
+## Unreleased
+
+### Fixed
+
+- A search term sent as a list, such as `?q[]=a`, is ignored instead of giving a server error on every page that shows the search box.
+
 ## 1.1.0 - 2026-12-10
 
 ### Added
