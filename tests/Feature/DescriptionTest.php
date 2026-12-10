@@ -92,6 +92,20 @@ it('describes an author with their bio as plain text', function () {
         ->toBe('Sam leads the repairs team. Read their reports');
 });
 
+it('keeps a space where a bio has a line break', function () {
+    $this->makeAuthor('sam-writer', ['bio' => [[
+        'type' => 'paragraph',
+        'content' => [
+            ['type' => 'text', 'text' => 'Sam leads the repairs team.'],
+            ['type' => 'hardBreak'],
+            ['type' => 'text', 'text' => 'Ask them about damp.'],
+        ],
+    ]]]);
+
+    expect(descriptionTags($this->get('/authors/sam-writer')->getContent())[0])
+        ->toBe('Sam leads the repairs team. Ask them about damp.');
+});
+
 it('shortens a long bio at a word', function () {
     $this->makeAuthor('sam-writer', ['bio' => [$this->paragraph(str_repeat('maintenance ', 20))]]);
 

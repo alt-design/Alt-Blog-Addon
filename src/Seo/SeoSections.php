@@ -39,8 +39,6 @@ class SeoSections
         $content = $cascade->content();
 
         try {
-            $this->description($cascade, $content);
-
             if (Posts::isPost($content)) {
                 $this->socialImage($cascade, $content);
             }
@@ -48,6 +46,8 @@ class SeoSections
             if ($content instanceof TermContract && $this->isTag($content)) {
                 $this->thinTag($cascade, $content);
             }
+
+            $this->description($cascade, $content);
         } catch (Throwable $exception) {
             Log::warning("Alt Blog could not set the search and sharing tags: {$exception->getMessage()}");
         }
@@ -81,10 +81,32 @@ class SeoSections
     {
         return $this->attributeText(match (true) {
             Posts::isPost($content) => $content->get(BlogConfig::STANDFIRST),
-            Posts::isAuthor($content) => Modify::value($content->get(BlogConfig::AUTHOR_BIO))->bardText()->fetch(),
+            Posts::isAuthor($content) => $this->bardText($content->get(BlogConfig::AUTHOR_BIO)),
             $content instanceof TermContract && $this->isBlogTerm($content) => $content->get(BlogConfig::TERM_DESCRIPTION),
             default => null,
         });
+    }
+
+    /**
+     * Statamic's `bard_text` only puts a space between paragraphs, so a line break inside one
+     * would join the words either side.
+     */
+    protected function bardText(mixed $value): string
+    {
+        return Modify::value($this->withBreaksAsSpaces($value))->bardText()->fetch();
+    }
+
+    protected function withBreaksAsSpaces(mixed $value): mixed
+    {
+        if (! is_array($value)) {
+            return $value;
+        }
+
+        if (($value['type'] ?? null) === 'hardBreak') {
+            return ['type' => 'text', 'text' => ' '];
+        }
+
+        return array_map($this->withBreaksAsSpaces(...), $value);
     }
 
     protected function ownValue(mixed $content, string $field): mixed
