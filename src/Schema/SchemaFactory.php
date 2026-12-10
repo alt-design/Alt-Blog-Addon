@@ -210,7 +210,7 @@ class SchemaFactory
 
     protected function siteDescription(): ?string
     {
-        return $this->plain(BlogConfig::brand('site_description'));
+        return $this->plain(BlogConfig::brand(BlogConfig::SITE_DESCRIPTION));
     }
 
     protected function plain(mixed $value): ?string

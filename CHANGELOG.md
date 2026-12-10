@@ -2,6 +2,12 @@
 
 All notable changes to `alt-design/alt-blog` are listed here. This project follows [semantic versioning](https://semver.org): a major version for anything that breaks templates using the addon.
 
+## 1.1.0 - 2026-12-10
+
+### Added
+
+- Description for search results and link previews: a post's standfirst, a category or tag's description, or an author's bio, and otherwise "What the site is about" from Brand, passed to Alt SEO when the editor has not written one in Search and sharing.
+
 ## 1.0.0 - 2026-12-02
 
 ### Added

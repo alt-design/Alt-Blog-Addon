@@ -42,7 +42,7 @@ class FeedController
 
     protected function description(): ?string
     {
-        $description = trim(strip_tags((string) BlogConfig::brand('site_description')));
+        $description = trim(strip_tags((string) BlogConfig::brand(BlogConfig::SITE_DESCRIPTION)));
 
         return $description === '' ? null : $description;
     }
