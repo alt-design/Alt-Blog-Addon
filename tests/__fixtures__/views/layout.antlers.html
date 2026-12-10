@@ -11,6 +11,7 @@
 {{ alt_blog:schema }}
 </head>
 <body>
+<form action="/search" role="search"><input name="q" value="{{ get:q | sanitize }}"></form>
 {{ template_content }}
 </body>
 </html>

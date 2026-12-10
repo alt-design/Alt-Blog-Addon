@@ -3,6 +3,7 @@
 namespace AltDesign\AltBlog;
 
 use AltDesign\AltBlog\Authors\DefaultAuthor;
+use AltDesign\AltBlog\Http\Middleware\IgnoreSearchTermThatIsNotText;
 use AltDesign\AltBlog\Modifiers\HeadingIds;
 use AltDesign\AltBlog\Seo\SeoSections;
 use AltDesign\AltBlog\Tags\AltBlog;
@@ -29,6 +30,12 @@ class ServiceProvider extends AddonServiceProvider
     protected $widgets = [
         BlogPosts::class,
         BlogWelcome::class,
+    ];
+
+    protected $middlewareGroups = [
+        'statamic.web' => [
+            IgnoreSearchTermThatIsNotText::class,
+        ],
     ];
 
     protected $routes = [
