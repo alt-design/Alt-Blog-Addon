@@ -2,7 +2,7 @@
 
 All notable changes to `alt-design/alt-blog` are listed here. This project follows [semantic versioning](https://semver.org): a major version for anything that breaks templates using the addon.
 
-## Unreleased
+## 1.1.1 - 2026-12-10
 
 ### Fixed
 
