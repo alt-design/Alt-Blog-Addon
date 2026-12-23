@@ -2,6 +2,12 @@
 
 All notable changes to `alt-design/alt-blog` are listed here. This project follows [semantic versioning](https://semver.org): a major version for anything that breaks templates using the addon.
 
+## Unreleased
+
+### Added
+
+- The tab Alt Sitemap adds to posts, pages, authors, categories and tags is called "Sitemap" rather than "Alt Sitemap". Nothing changes on a site without Alt Sitemap.
+
 ## 1.1.1 - 2026-12-10
 
 ### Fixed
