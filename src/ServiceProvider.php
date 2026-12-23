@@ -3,6 +3,7 @@
 namespace AltDesign\AltBlog;
 
 use AltDesign\AltBlog\Authors\DefaultAuthor;
+use AltDesign\AltBlog\Authors\HidePostOwner;
 use AltDesign\AltBlog\Http\Middleware\IgnoreSearchTermThatIsNotText;
 use AltDesign\AltBlog\Modifiers\HeadingIds;
 use AltDesign\AltBlog\Seo\SeoSections;
@@ -13,6 +14,7 @@ use AltDesign\AltBlog\Widgets\BlogWelcome;
 use Closure;
 use Illuminate\Support\Facades\Event;
 use Statamic\CP\Navigation\Nav as Navigation;
+use Statamic\Events\EntryBlueprintFound;
 use Statamic\Facades\Cascade;
 use Statamic\Facades\CP\Nav;
 use Statamic\Http\Controllers\CP\Collections\EntriesController;
@@ -39,6 +41,12 @@ class ServiceProvider extends AddonServiceProvider
     protected $middlewareGroups = [
         'statamic.web' => [
             IgnoreSearchTermThatIsNotText::class,
+        ],
+    ];
+
+    protected $listen = [
+        EntryBlueprintFound::class => [
+            HidePostOwner::class,
         ],
     ];
 
