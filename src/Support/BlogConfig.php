@@ -19,6 +19,8 @@ class BlogConfig
 
     public const AUTHORS = 'authors';
 
+    public const POST_OWNER = 'author';
+
     public const CATEGORIES = 'categories';
 
     public const TAGS = 'tags';

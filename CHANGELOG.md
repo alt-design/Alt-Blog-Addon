@@ -2,6 +2,12 @@
 
 All notable changes to `alt-design/alt-blog` are listed here. This project follows [semantic versioning](https://semver.org): a major version for anything that breaks templates using the addon.
 
+## Unreleased
+
+### Fixed
+
+- "Account that owns this post" stays hidden on the post screen for people who cannot edit other authors' posts. Statamic showed it to them read only, as an account ID. A site that has changed the field's visibility from Hidden is not affected.
+
 ## 1.2.0 - 2026-12-23
 
 ### Added

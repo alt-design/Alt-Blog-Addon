@@ -141,6 +141,10 @@ To show help links at the end of the guide, set `guide.help_url` and `guide.supp
 
 When someone writes a new post, Author is filled in with the author entry whose "Their control panel account" field is linked to them. It only happens on the create screen, so existing posts are never changed, and an author already passed in is kept. Posts made another way, such as an import, are not filled in.
 
+### Account that owns a post
+
+Statamic decides whose post it is from the hidden `author` field, and shows that field, read only, to anyone who cannot edit other authors' posts. The addon keeps it hidden for them too. Who owns the post, and what each role can do, is unchanged. To show the field, change its visibility in the post blueprint from Hidden.
+
 ### Sitemap tab
 
 When [Alt Sitemap](https://github.com/alt-design/Alt-Sitemap-Addon) is installed, the tab it adds to every entry and term is called "Sitemap" rather than "Alt Sitemap". Its fields are unchanged.
