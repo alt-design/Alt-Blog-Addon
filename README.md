@@ -141,6 +141,10 @@ To show help links at the end of the guide, set `guide.help_url` and `guide.supp
 
 When someone writes a new post, Author is filled in with the author entry whose "Their control panel account" field is linked to them. It only happens on the create screen, so existing posts are never changed, and an author already passed in is kept. Posts made another way, such as an import, are not filled in.
 
+### Sitemap tab
+
+When [Alt Sitemap](https://github.com/alt-design/Alt-Sitemap-Addon) is installed, the tab it adds to every entry and term is called "Sitemap" rather than "Alt Sitemap". Its fields are unchanged.
+
 ## Scheduled posts
 
 Statamic 6 clears the static cache when a scheduled post goes live, so this addon does nothing extra. For that to happen on a live site:
